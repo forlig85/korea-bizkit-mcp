@@ -1,0 +1,47 @@
+# MCPize deployment config — Korea BizKit MCP
+# Pricing is committed here so the dashboard and the repo stay in sync.
+# Docs: https://mcpize.com/case/mcpize-yaml · https://mcpize.com/docs/monetization
+
+version: 1
+name: korea-bizkit
+description: >-
+  Korean business utilities for AI agents: 사업자등록번호 validation (format + checksum),
+  Korean withholding tax calculation and reverse calculation (3.3% 사업소득, 8.8% 기타소득,
+  15.4% 이자·배당, 일용근로) with 10% VAT handling, and business-day math that knows Korean
+  public holidays 2023-2027 including substitute holidays.
+runtime: typescript
+entry: src/index.ts
+
+build:
+  install: npm ci
+  command: npm run build
+
+startCommand:
+  type: http
+  command: node dist/index.js
+
+configSchema:
+  source: code
+
+pricing:
+  protocol: x402
+  # Production: Base mainnet USDC settles straight to this wallet (Make A Rich, receive-only).
+  network: base
+  # For the first end-to-end test, switch to base-sepolia and pay with free testnet USDC,
+  # then switch back to base.
+  # network: base-sepolia
+  recipient: "0xB4f3D21411F00911c82faAD9C807294Bf2a838eD"
+  asset: usdc
+  tools:
+    - name: validate_business_number
+      price: "0.01"
+      description: Korean 사업자등록번호 format and checksum validation
+    - name: calc_withholding_tax
+      price: "0.02"
+      description: Korean withholding tax (3.3% / 8.8% / 15.4% / daily worker) with VAT
+    - name: reverse_withholding_tax
+      price: "0.02"
+      description: Reverse Korean withholding from a net amount (실수령액 → 세전)
+    - name: business_days
+      price: "0.01"
+      description: Business-day arithmetic with Korean public holidays 2023-2027

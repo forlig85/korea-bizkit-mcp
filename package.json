@@ -1,0 +1,29 @@
+{
+  "name": "korea-bizkit-mcp",
+  "version": "1.0.0",
+  "description": "Korea BizKit MCP - Korean business registration number validation, withholding tax calculation, and business-day math for agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "npm run build && tsx --test test/tools.test.ts test/mcp.test.ts"
+  },
+  "author": "Make A Rich",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.23.0",
+    "express": "^5.1.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
